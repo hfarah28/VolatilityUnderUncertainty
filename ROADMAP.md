@@ -1,6 +1,6 @@
 # Research roadmap and execution protocol
 
-Status: **not started — protocol phase**. This is an AI-assisted independent portfolio research project, not a live trading system, investment recommendation, or peer-reviewed publication.
+Status: **implementation started — synthetic validation; real data pending**. This is an AI-assisted independent portfolio research project, not a live trading system, investment recommendation, or peer-reviewed publication.
 
 ## Research question
 Does cross-sectional industry-return dispersion add predictive information to a volatility model, particularly during high-volatility market regimes, after controlling for lagged market volatility? The primary outcome is out-of-sample forecast loss, not an equity curve or trading returns.
@@ -17,11 +17,24 @@ Does cross-sectional industry-return dispersion add predictive information to a 
 
 ## Milestones (complete in order)
 - [ ] 1. Verify primary literature and dataset access. Commit detailed frozen analytical protocol and source/licensing/vintage documentation before inspecting outcomes.
-- [ ] 2. Build date-aligned ingestion and strictly causal target/feature generation. Unit tests cover missing values, unit conversion, warm-up, look-ahead, future perturbation, and label maturity.
-- [ ] 3. Implement rolling variance, EWMA and GARCH numerical benchmarks, with analytic/reference checks, constrained estimation and failure handling. Add tests.
+- [ ] 2. Build date-aligned ingestion and strictly causal target/feature generation. Unit tests cover missing values, unit conversion, warm-up, look-ahead, future perturbation, and label maturity. Synthetic implementation and tests pass; actual archive validation pending.
+- [ ] 3. Implement rolling variance, EWMA and GARCH numerical benchmarks, with analytic/reference checks, constrained estimation and failure handling. Add tests. Initial benchmark implementations and synthetic tests pass; empirical integration pending.
 - [ ] 4. Implement HAR-style variance baseline and dispersion feature extension, with causal fit and predictive positivity. Test coefficients, forecasting and scaling.
 - [ ] 5. Implement training-only regime rule and extended model, then chronological expanding validation and refit cadence. Check no future fitting and matching forecast dates. Compare on development/validation only.
 - [ ] 6. Implement QLIKE, MSE, HAC inference and paired block bootstrap. Run discovery/validation, archive aggregate metrics and freeze chosen primary specification in commit before reserved evaluation.
 - [ ] 7. Evaluate frozen models once on 2016–2025; report all primary and sensitivity results, uncertainty, regime/crisis diagnostics, negative findings and limitations.
 - [ ] 8. Complete reproducible research report with equations, primary citations, sample sizes, tables and figures, test suite, provenance, exact reproduction commands. Mark project complete after verified outputs and successful tests.
 
+
+## Two-week sprint (December 28–January 10)
+Runs 1–3: protocol, ingestion and benchmarks; 4–6: dispersion and regimes; 7–9: chronological validation and frozen holdout; 10–12: inference, figures and report; 13–14: verification only. Trim optional extensions before validity checks. No reserved outcomes inspected.
+
+## Prespecified technical conventions (December 28)
+- Require identical ordered dates after selecting the intended input period; reject missing sentinels before conversion. Preserve archive hashes and header vintages locally. The data library may revise historical returns. Official archives are identified in the ingestion module; actual download and format verification remain pending.
+- Forecast at close t; target sessions t+1 through t+5. Training origin s is eligible only if s+5 <= t. Evaluation origins and all target sessions must lie within the evaluation period; use 1988–1989 as warm-up only.
+- Dispersion is the population cross-sectional variance of the ten decimal industry returns; use daily and five-session rolling dispersion. Forecast variance floor 1e-12. Rolling and EWMA forecast a constant expected daily variance over the horizon; GARCH averages five conditional expected variances. Zero mean, stationary GARCH, persistence <= .999, percent-unit quasi-MLE with conversion back to decimal variance.
+- Primary inference: paired loss difference baseline minus extension; Bartlett HAC lag 10 and centered circular block bootstrap of length 20, 9,999 draws, seed 20261228; one-sided basic 95% lower bound. Refit at first trading close of each calendar month using only matured labels for supervised models. Parameters fixed between refits. These choices precede outcome inspection.
+- Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](https://doi.org/10.1093/jjfinec/nbp001), motivates daily/weekly/monthly features; our daily squared-return proxy is not intraday realized variance.
+
+## Run 1 recovery (December 28)
+Python package, archive parser/provenance, causal features and rolling/EWMA/GARCH benchmarks implemented. 17 synthetic unit tests passed locally with Python 3.12, NumPy 2.3.5, pandas 2.2.3 and SciPy 1.17.0. External archive access still pending; no empirical forecast or holdout results. Next: download and record actual archive vintage; implement HAR-style and dispersion models and walk-forward refit orchestration. If data is blocked, continue independent synthetic implementation and tests, then return to the empirical milestone.
