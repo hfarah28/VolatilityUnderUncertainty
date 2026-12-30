@@ -67,3 +67,5 @@ def summarize(forecasts: pd.DataFrame,
         "mse": losses["mse"].mean(),
         "calibration": y.mean() / f.mean(axis=0),
     }, index=pd.Index(models, name="model"))
+
+ALL_MODELS = DEFAULT_MODELS + ("rolling", "ewma", "garch")

@@ -36,3 +36,26 @@ def walk_forward(returns, start, end, training_start="1990-01-01"):
                             target=row.target,
                             target_end=row.target_end))
     return pd.DataFrame(records).set_index("origin")
+
+
+def walk_all(returns, start, end, training_start="1990-01-01"):
+    """Match all six models on the guarded HAR evaluation calendar.
+
+    Rolling and EWMA use supplied warm-up. GARCH fits from training_start
+    through each refit close and updates its conditional variance daily.
+    """
+    from .benchmarks import ewma_variance, fit_garch, rolling_variance
+
+    out = walk_forward(returns, start, end, training_start)
+    market = returns.loc[:pd.Timestamp(end), "market"]
+    out["rolling"] = rolling_variance(market).loc[out.index]
+    out["ewma"] = ewma_variance(market).loc[out.index]
+    history = market.loc[pd.Timestamp(training_start):]
+    forecasts = []
+    for t, refit in out.refit.items():
+        observed = history.loc[:t].to_numpy(dtype=float)
+        if t == refit:
+            model = fit_garch(observed)
+        forecasts.append(model.forecast(observed, horizon=5))
+    out["garch"] = forecasts
+    return out

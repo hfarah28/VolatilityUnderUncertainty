@@ -93,3 +93,32 @@ No model outcomes, including reserved outcomes, have been evaluated.
 Next: implement paired HAC and block-bootstrap inference, integrate the
 remaining benchmark forecasts into a common expanding validation runner,
 then run the prespecified pre-2016 analysis.
+
+## December 30 integration check
+
+After verifying the recorded vintage, run this development check from the
+repository root. The six models shared 34 forecast origins and two monthly
+refits. This short interval tests execution only. It cannot establish
+predictive improvement, especially with 20-session bootstrap blocks.
+
+```python
+from volatility.data import read_daily_archive, align_returns
+from volatility.walk import walk_all
+from volatility.metrics import ALL_MODELS, summarize, paired_losses, loss_differential
+from volatility.inference import hac
+from volatility.bootstrap import bootstrap
+
+f, i = [read_daily_archive("data/"+k+".zip", k)[0].loc["1988":"2004"]
+        for k in ("factors", "industries")]
+out = walk_all(align_returns(f, i), "2004-01-01", "2004-02-29")
+print(summarize(out, ALL_MODELS))
+d = loss_differential(paired_losses(out, ALL_MODELS), "baseline", "extended")
+print(hac(d), bootstrap(d))
+```
+
+Rolling and EWMA include warm-up. GARCH estimates parameters from 1990
+through each monthly refit close and filters through each forecast close.
+HAC uses the normal one-sided bound with lag 10. The bootstrap uses the
+95th percentile of centered resampled means for its basic lower bound.
+Use complete chronological differences. Full 2005–2015 validation, the
+specification lock and reserved evaluation remain pending.
