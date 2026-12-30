@@ -3,6 +3,7 @@ import pandas as pd
 
 from .features import build_dataset, evaluation_rows
 from .har import fit_har
+from .regime import fit_regime_har
 
 
 def walk_forward(returns, start, end, training_start="1990-01-01"):
@@ -21,8 +22,17 @@ def walk_forward(returns, start, end, training_start="1990-01-01"):
             month = t.to_period("M")
             base, extended = (fit_har(data, t, flag, training_start)
                               for flag in (False, True))
+            regime = fit_regime_har(data, t, training_start)
+            if not (base.observations == extended.observations == regime.observations
+                    and base.last_label == extended.last_label == regime.last_label):
+                raise ValueError("models must use a common training sample")
         records.append(dict(origin=t, refit=base.fitted_at, last_label=base.last_label,
                             n_train=base.observations, baseline=base.predict(row),
-                            extended=extended.predict(row), target=row.target,
+                            extended=extended.predict(row),
+                            regime_extended=regime.predict(row),
+                            high_regime=regime.is_high(row),
+                            regime_threshold=regime.threshold,
+                            n_high_train=regime.high_observations,
+                            target=row.target,
                             target_end=row.target_end))
     return pd.DataFrame(records).set_index("origin")

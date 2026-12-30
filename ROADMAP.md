@@ -53,3 +53,26 @@ ordered history including warm-up. The runner rejects evaluation after 2015.
 Synthetic tests cover coefficient recovery, scaling, monthly refits and future
 shocks. Archive verification, regime modelling and empirical comparisons remain
 pending. No reserved results have been inspected.
+
+## December 30 implementation: regimes and paired losses
+
+Add a third model to the existing paired HAR and dispersion runner. At each
+monthly refit, estimate the 75th percentile (linear quantile) of trailing
+22-session mean squared market returns over the same mature training sample.
+Classify a forecast close as high-volatility when its rv22 strictly exceeds
+that fitted cutoff. The cutoff stays fixed between refits. Add a high-regime
+intercept and interactions with daily and five-session dispersion to the
+extended HAR design. OLS remains in variance levels (column-scaled for
+numerical conditioning); predictions are floored at 1e-12. Reject insufficient,
+single-regime or rank-deficient training designs. No outcome-based tuning of
+the threshold or interactions has been conducted.
+
+The runner records the cutoff, causal regime and high-regime training count
+with common forecast origins and targets. QLIKE (y/f + log(f)), MSE, and
+calibration (mean target / mean forecast) now use strict complete paired
+samples; baseline-minus-candidate losses are retained by origin for future HAC
+and bootstrap inference. Regime subgroup summaries are descriptive only.
+The 2016–2025 evaluation guard is unchanged. 33 unit tests pass, including
+exact synthetic coefficient recovery, mature-cutoff/future-perturbation checks,
+monthly refits, analytical losses, scale behavior and end-to-end pairing.
+The primary contrast and inference must still be locked before holdout release.
