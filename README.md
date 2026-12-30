@@ -4,7 +4,7 @@
 
 The study will compare rolling variance, EWMA, GARCH, HAR-style and regime-aware forecasting models using causal historical evaluation and a reserved period. See [research roadmap](ROADMAP.md) for the initial design and reproducibility standards.
 
-**Current status:** Causal ingestion, rolling/EWMA/GARCH benchmarks, HAR-style regressions, a training-only regime extension and paired loss metrics implemented. Model tests use synthetic data; empirical results pending. Independent research; not a trading system or investment recommendation.
+**Current status:** Causal ingestion, rolling/EWMA/GARCH benchmarks, HAR-style regressions, a training-only regime extension and paired loss metrics implemented. Both official input archives have been retrieved and validated against the recorded October 2026 vintage. Model tests use synthetic data; empirical results pending. Independent research; not a trading system or investment recommendation.
 
 ## Getting started
 

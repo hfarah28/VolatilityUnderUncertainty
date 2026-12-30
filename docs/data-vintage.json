@@ -1,0 +1,36 @@
+{
+  "archives": {
+    "factors": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+      "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+      "member": "F-F_Research_Data_Factors_daily.csv",
+      "preamble": "This file was created by using the 202610 CRSP database.\nThe Tbill return is the simple daily rate that, over the number of trading days\ncompounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index.\n",
+      "rows": 26360,
+      "start": "1926-07-01",
+      "end": "2026-10-30"
+    },
+    "industries": {
+      "source": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_daily_CSV.zip",
+      "sha256": "2726b844b8097e5622b53c6701987509f729e4ce6d74230bb0c4f62e74c00231",
+      "member": "10_Industry_Portfolios_Daily.csv",
+      "preamble": "This file was created using the 202610 CRSP database.\nIt contains value- and equal-weighted returns for 10 industry portfolios.\n\nThe portfolios are constructed at the end of June.\n\nMissing data are indicated by -99.99 or -999.\n\n\n  Average Value Weighted Returns -- Daily",
+      "rows": 26360,
+      "start": "1926-07-01",
+      "end": "2026-10-30"
+    }
+  },
+  "aligned_period": {
+    "start": "1988-01-04",
+    "end": "2025-12-31",
+    "rows": 9572,
+    "requested_years": [
+      1988,
+      2025
+    ]
+  },
+  "retrieved_at_utc": {
+    "factors": "2026-12-30T22:12:28.403347+00:00",
+    "industries": "2026-12-30T22:12:31.119325+00:00"
+  },
+  "note": "Retrieval times are from the original successful local curl downloads. Archive metadata and aligned date span only; no raw return values."
+}

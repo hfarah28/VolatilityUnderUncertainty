@@ -1,6 +1,6 @@
 # Research roadmap and execution protocol
 
-Status: **implementation started — synthetic validation; real data pending**. This is an AI-assisted independent portfolio research project, not a live trading system, investment recommendation, or peer-reviewed publication.
+Status: **models implemented and source archives validated; empirical evaluation pending**. This is an AI-assisted independent portfolio research project, not a live trading system, investment recommendation, or peer-reviewed publication.
 
 ## Research question
 Does cross-sectional industry-return dispersion add predictive information to a volatility model, particularly during high-volatility market regimes, after controlling for lagged market volatility? The primary outcome is out-of-sample forecast loss, not an equity curve or trading returns.
@@ -17,7 +17,7 @@ Does cross-sectional industry-return dispersion add predictive information to a 
 
 ## Milestones (complete in order)
 - [ ] 1. Verify primary literature and dataset access. Commit detailed frozen analytical protocol and source/licensing/vintage documentation before inspecting outcomes.
-- [ ] 2. Build date-aligned ingestion and strictly causal target/feature generation. Unit tests cover missing values, unit conversion, warm-up, look-ahead, future perturbation, and label maturity. Synthetic implementation and tests pass; actual archive validation pending.
+- [ ] 2. Build date-aligned ingestion and strictly causal target/feature generation. Unit tests cover missing values, unit conversion, warm-up, look-ahead, future perturbation, and label maturity. Synthetic implementation and tests pass; both source archives and aligned input span validated.
 - [ ] 3. Implement rolling variance, EWMA and GARCH numerical benchmarks, with analytic/reference checks, constrained estimation and failure handling. Add tests. Initial benchmark implementations and synthetic tests pass; empirical integration pending.
 - [ ] 4. Implement HAR-style variance baseline and dispersion feature extension, with causal fit and predictive positivity. Test coefficients, forecasting and scaling.
 - [ ] 5. Implement training-only regime rule and extended model, then chronological expanding validation and refit cadence. Check no future fitting and matching forecast dates. Compare on development/validation only.
@@ -76,3 +76,20 @@ The 2016–2025 evaluation guard is unchanged. 33 unit tests pass, including
 exact synthetic coefficient recovery, mature-cutoff/future-perturbation checks,
 monthly refits, analytical losses, scale behavior and end-to-end pairing.
 The primary contrast and inference must still be locked before holdout release.
+
+## December 30 source retrieval and validation
+
+Both official CSV ZIP downloads succeeded in the recovery execution environment.
+Headers identify 202610 CRSP. The two archives have 26,360 ordered observations
+each; exact alignment over 1988–2025 gives 9,572 sessions. Validated schema,
+units, missing sentinel rejection, ordered unique dates, value-weighted table
+and source hashes. See [data documentation](docs/DATA.md) and
+[recorded provenance](docs/data-vintage.json). The executable validator
+(`python -m volatility.vintage`) rejects a different archive vintage. Raw
+archives stay in ignored local storage; future runs must obtain or preserve
+the exact vintage, or document a new one before evaluation. 35 synthetic
+unit tests pass and the live-archive vintage validation succeeds.
+No model outcomes, including reserved outcomes, have been evaluated.
+Next: implement paired HAC and block-bootstrap inference, integrate the
+remaining benchmark forecasts into a common expanding validation runner,
+then run the prespecified pre-2016 analysis.
