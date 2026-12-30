@@ -1,0 +1,28 @@
+"""Expanding, paired forecasts on development and validation sessions."""
+import pandas as pd
+
+from .features import build_dataset, evaluation_rows
+from .har import fit_har
+
+
+def walk_forward(returns, start, end, training_start="1990-01-01"):
+    """Start the evaluation at a month boundary with earlier history supplied."""
+    start, end = pd.Timestamp(start), pd.Timestamp(end)
+    if start.day != 1 or end >= pd.Timestamp("2016-01-01"):
+        raise ValueError("use a calendar month start and a pre-holdout end")
+    data = build_dataset(returns.loc[:end])
+    evaluation = evaluation_rows(data, start, end)
+    if evaluation.empty:
+        raise ValueError("no complete forecast horizons")
+    records = []
+    month = None
+    for t, row in evaluation.iterrows():
+        if t.to_period("M") != month:
+            month = t.to_period("M")
+            base, extended = (fit_har(data, t, flag, training_start)
+                              for flag in (False, True))
+        records.append(dict(origin=t, refit=base.fitted_at, last_label=base.last_label,
+                            n_train=base.observations, baseline=base.predict(row),
+                            extended=extended.predict(row), target=row.target,
+                            target_end=row.target_end))
+    return pd.DataFrame(records).set_index("origin")

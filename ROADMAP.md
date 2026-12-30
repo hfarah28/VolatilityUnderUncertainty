@@ -38,3 +38,18 @@ Runs 1–3: protocol, ingestion and benchmarks; 4–6: dispersion and regimes; 7
 
 ## Run 1 recovery (December 28)
 Python package, archive parser/provenance, causal features and rolling/EWMA/GARCH benchmarks implemented. 17 synthetic unit tests passed locally with Python 3.12, NumPy 2.3.5, pandas 2.2.3 and SciPy 1.17.0. External archive access still pending; no empirical forecast or holdout results. Next: download and record actual archive vintage; implement HAR-style and dispersion models and walk-forward refit orchestration. If data is blocked, continue independent synthetic implementation and tests, then return to the empirical milestone.
+
+## December 29 implementation decisions
+
+Fit the HAR-style baseline by ordinary least squares in variance levels with an
+intercept and 1/5/22-session trailing mean squared returns. Add daily and
+five-session mean industry dispersion for the paired extension. Floor both
+predictions at 1e-12. Reject rank-deficient fits. This isolates the contribution
+of dispersion. The regime interaction specification remains open.
+
+The development runner takes a calendar month start, refits at each first
+available session close and records the latest mature label. Supply complete
+ordered history including warm-up. The runner rejects evaluation after 2015.
+Synthetic tests cover coefficient recovery, scaling, monthly refits and future
+shocks. Archive verification, regime modelling and empirical comparisons remain
+pending. No reserved results have been inspected.
