@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
+from scipy.signal import lfilter
 
 FLOOR = 1e-12
 
@@ -90,12 +91,8 @@ def fit_garch(returns: np.ndarray) -> Garch:
         omega, a, b = theta
         if omega <= 0 or a < 0 or b < 0 or a+b >= 1:
             return 1e20
-        h = omega / (1-a-b)
-        loss = 0.
-        for value in x:
-            loss += np.log(h) + value*value/h
-            h = omega + a*value*value + b*h
-        return .5 * loss / len(x)
+        h = _variance_path(x, omega, a, b)
+        return .5 * np.mean(np.log(h) + x*x/h)
 
     candidates = []
     for a, b in ((.05, .90), (.15, .70), (.02, .50)):
@@ -109,3 +106,11 @@ def fit_garch(returns: np.ndarray) -> Garch:
         raise RuntimeError("GARCH optimization failed")
     omega, alpha, beta = min(candidates, key=lambda result: result.fun).x
     return Garch(float(omega / 10000), float(alpha), float(beta))
+
+
+def _variance_path(x, omega, alpha, beta):
+    """Pre-return h[t] for Gaussian QMLE, initialized at long-run variance."""
+    initial = omega / (1 - alpha - beta)
+    inputs = omega + alpha * x[:-1] ** 2
+    filtered, _ = lfilter([1.], [1., -beta], inputs, zi=[beta * initial])
+    return np.r_[initial, filtered]

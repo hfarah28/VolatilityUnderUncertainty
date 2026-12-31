@@ -122,3 +122,18 @@ HAC uses the normal one-sided bound with lag 10. The bootstrap uses the
 95th percentile of centered resampled means for its basic lower bound.
 Use complete chronological differences. Full 2005–2015 validation, the
 specification lock and reserved evaluation remain pending.
+
+## December 31 validation
+
+The vintage-checked runner evaluated all six models from January 2005 through
+December 2015. It checks every eligible forecast date and excludes the last
+five origins so all outcomes mature by year end. The GARCH likelihood now
+uses a linear filter with the original unconditional initialization. Tests
+compare each conditional variance to the scalar recursion.
+
+[Aggregate validation results](docs/validation.json) include paired QLIKE
+inference and descriptive regime summaries. Baseline minus dispersion was
+−0.000881, with one-sided 95% lower bounds of −0.003662 (HAC) and −0.003672
+(bootstrap). Neither extension improved average validation QLIKE. No models
+were retuned. Next, review and commit the specification lock before any
+2016–2025 evaluation.
