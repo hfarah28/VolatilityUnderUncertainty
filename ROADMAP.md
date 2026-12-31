@@ -137,3 +137,11 @@ inference and descriptive regime summaries. Baseline minus dispersion was
 (bootstrap). Neither extension improved average validation QLIKE. No models
 were retuned. Next, review and commit the specification lock before any
 2016–2025 evaluation.
+
+## December 31 specification lock
+
+[Reserved analysis plan](docs/HOLDOUT.md) fixes the dispersion-only extension
+as primary, with HAC as the decision rule and bootstrap as sensitivity.
+Run `python -m volatility.lock` before evaluation. The public validation
+functions still reject reserved dates. Next, verify the archive vintage and
+run the frozen evaluation once, preserving all results regardless of sign.

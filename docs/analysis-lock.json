@@ -1,0 +1,18 @@
+{
+  "docs/HOLDOUT.md": "29b87391b89b2e32ebc084a4c42efe4625db46822e8f19eb65db6ce656d07c62",
+  "docs/data-vintage.json": "8c25f12477f6db388c1046659ce525b8103c8ca395f2a9175c3d1ecd772052c4",
+  "pyproject.toml": "8f6ed293d823725b550c2c8bdcac72a055c9994f61c9e49cf6ead1a2099fda77",
+  "volatility/__init__.py": "bf2e5f778ac744127d4e8dbf84d433a95283cdbf501e8682aa4735ec034280aa",
+  "volatility/data.py": "92203cf515d42a8468a0f335fa9250b383bbbb79daa3bc13fc27ec97907d4d4b",
+  "volatility/features.py": "4043e16db19842b9b928dfb47c45d053a89b5aadd829cbdcf2d10215362e3f7f",
+  "volatility/benchmarks.py": "771aa4f46b27776b3580d1c84f7dceaf9872a8a893a65b49e936c151b37418d1",
+  "volatility/har.py": "58d87e277bb484a51c7d14f9200a84b950ae02ac20253a0262bd1e780c0fa656",
+  "volatility/regime.py": "034629ba1ae455ab983a4fe7c2718693872077d399d62d4d8b27abf47da41a5d",
+  "volatility/walk.py": "8ee322df9e768345a7126ec51be6090c203982b519b2dfb301531d46442926c2",
+  "volatility/metrics.py": "9d3bbe7f10117a1f2e7b29c4a09beb1cdb41f372ce8fe3ac2fffd9463c9fb7fb",
+  "volatility/inference.py": "e570204fc563e07bb36ba492e1708b5d6765ae256535b56722cc137dee4676b5",
+  "volatility/bootstrap.py": "6b8ee481f6770cda55b8cad1a917b83e6acaa3a9d867bb3e2b340e87050d6331",
+  "volatility/validation.py": "a6abc7b18627564ace0d21187c0446f7410c40e66e0b1c31fb258d6a70111044",
+  "volatility/vintage.py": "8a6812418629bcda5196eca27bb225fdb429c801f8bf03dea0c7c430e0206979",
+  "volatility/lock.py": "296926a6527b02c19cef6f5a74ab3a0721d18eb54368d0b1dd821d65ea6489a9"
+}

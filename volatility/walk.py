@@ -11,6 +11,10 @@ def walk_forward(returns, start, end, training_start="1990-01-01"):
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     if start.day != 1 or end >= pd.Timestamp("2016-01-01"):
         raise ValueError("use a calendar month start and a pre-holdout end")
+    return _paired(returns, start, end, training_start)
+
+
+def _paired(returns, start, end, training_start):
     data = build_dataset(returns.loc[:end])
     evaluation = evaluation_rows(data, start, end)
     if evaluation.empty:
@@ -44,9 +48,13 @@ def walk_all(returns, start, end, training_start="1990-01-01"):
     Rolling and EWMA use supplied warm-up. GARCH fits from training_start
     through each refit close and updates its conditional variance daily.
     """
+    out = walk_forward(returns, start, end, training_start)
+    return _benchmarks(out, returns, end, training_start)
+
+
+def _benchmarks(out, returns, end, training_start):
     from .benchmarks import ewma_variance, fit_garch, rolling_variance
 
-    out = walk_forward(returns, start, end, training_start)
     market = returns.loc[:pd.Timestamp(end), "market"]
     out["rolling"] = rolling_variance(market).loc[out.index]
     out["ewma"] = ewma_variance(market).loc[out.index]
