@@ -145,3 +145,12 @@ as primary, with HAC as the decision rule and bootstrap as sensitivity.
 Run `python -m volatility.lock` before evaluation. The public validation
 functions still reject reserved dates. Next, verify the archive vintage and
 run the frozen evaluation once, preserving all results regardless of sign.
+
+## January 1 — reserved results archived
+
+The frozen evaluation ran once at 72c540e with the original pinned inputs.
+The primary improvement criterion was unmet. See [results](docs/holdout.json).
+No model settings changed. Use these aggregates for figures, robustness
+discussion and the final paper. Keep exploratory results distinct and
+disclose AI assistance. The offline audit reconciles group losses and checks
+the HAC decision without recomputing forecasts.
